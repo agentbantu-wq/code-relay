@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkout
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  template:
+    spec:
+      containers:
+        - name: checkout
+          image: checkout:latest
+          securityContext:
+            privileged: true
+          env:
+            - name: DB_PASSWORD
+              value: hunter2-plain-text
