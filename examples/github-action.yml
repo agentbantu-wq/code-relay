@@ -1,0 +1,30 @@
+name: Code-Relay reliability review
+on: [pull_request]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  code-relay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Code-Relay
+        run: pip install "git+https://github.com/agentbantu-wq/code-relay"
+      - name: Reliability review (changed lines)
+        run: |
+          code-relay review . --base "origin/${{ github.base_ref }}" \
+            --format markdown > code-relay-review.md || true
+          cat code-relay-review.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Post PR comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr comment "${{ github.event.pull_request.number }}" \
+          --body-file code-relay-review.md
+      - name: Gate on blockers
+        run: code-relay review . --base "origin/${{ github.base_ref }}" \
+          --fail-on block
