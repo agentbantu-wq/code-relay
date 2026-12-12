@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use Code-Relay, please cite it as below."
+title: "Code-Relay: AI SRE reliability review against Google's SRE book"
+type: software
+authors:
+  - family-names: Sampathi
+    given-names: Shiva
+version: 0.1.0
+date-released: 2026-12-12
+license: MIT
+repository-code: "https://github.com/agentbantu-wq/code-relay"
+abstract: >-
+  Code-Relay is an AI SRE reviewer for pull requests and repositories. A
+  deterministic rule engine checks code, Kubernetes manifests, Dockerfiles,
+  Terraform and repo-level reliability posture against principles from
+  Google's Site Reliability Engineering book (SLOs and error budgets,
+  cascading failures, symptom-based alerting, capacity, release
+  engineering), producing a reliability score and PR-ready review. An
+  optional LLM layer prioritizes verified findings.
+keywords:
+  - site reliability engineering
+  - SLO
+  - error budget
+  - code review
+  - cascading failures
+  - kubernetes
