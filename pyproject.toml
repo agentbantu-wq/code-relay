@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "code-relay"
+version = "0.1.0"
+description = "AI SRE reliability reviewer: CodeRabbit for reliability, against Google's SRE book"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["sre", "reliability", "code-review", "slo", "error-budget",
+            "kubernetes", "devops", "ai"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: System :: Monitoring",
+]
+
+[project.scripts]
+code-relay = "code_relay.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/agentbantu-wq/code-relay"
+Issues = "https://github.com/agentbantu-wq/code-relay/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
