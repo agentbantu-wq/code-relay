@@ -1,0 +1,20 @@
+# Symptom-based paging: SLO burn rate, not CPU. Runbook linked per alert.
+groups:
+  - name: checkout-slo
+    rules:
+      - alert: CheckoutErrorBudgetBurnFast
+        expr: slo:burn_rate:ratio_rate1h{service="checkout"} > 14.4
+        for: 2m
+        labels:
+          severity: page
+        annotations:
+          summary: "Checkout burning error budget fast (SLO 99.9%)"
+          runbook: "docs/runbook.md#burn-fast"
+      - alert: CheckoutErrorBudgetBurnSlow
+        expr: slo:burn_rate:ratio_rate6h{service="checkout"} > 6
+        for: 15m
+        labels:
+          severity: ticket
+        annotations:
+          summary: "Checkout burning error budget slowly"
+          runbook: "docs/runbook.md#burn-slow"
