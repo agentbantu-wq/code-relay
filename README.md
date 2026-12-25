@@ -170,3 +170,15 @@ example that triggers it, and a good example that doesn't. See
 ## License
 
 MIT. Built by an SRE who has been paged by every one of these rules.
+
+## Citation
+
+If you use code-relay in your work, please cite it using the metadata in [CITATION.cff](CITATION.cff) — GitHub's "Cite this repository" button uses the same file. Author: Shiva Sampathi.
+
+## Related tools
+
+Part of a small set of deterministic, local-first reliability tools by the same author:
+
+- [diffguard](https://github.com/agentbantu-wq/diffguard) — review a git diff the way a human signs off AI-generated code
+- [promptlint](https://github.com/agentbantu-wq/promptlint) — scan a repo for hidden instructions aimed at AI agents
+- [postmortem-copilot](https://github.com/agentbantu-wq/postmortem-copilot) — turn incident timelines into blameless postmortem drafts, with a deterministic eval gate
